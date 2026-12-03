@@ -29,7 +29,6 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
   padding: 20px 20px 0;
 }
 
@@ -94,7 +93,6 @@ h1, h2, h3 {
 
 .site-titlebar {
   background: var(--slate);
-  color: var(--ink);
   padding: 4px 6px 4px 8px;
   display: flex;
   justify-content: space-between;
@@ -113,6 +111,7 @@ h1, h2, h3 {
 }
 
 .site-content-area {
+  position: relative;
   flex: 1;
   overflow-y: auto;
   min-width: 0;
@@ -127,37 +126,30 @@ h1, h2, h3 {
 .site-nav-panel {
   flex-shrink: 0;
   display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
   gap: 4px;
   padding: 8px;
 }
 
-.nav-btn {
-  display: block;
+.nav-btn, .home-cta, .reviews-link {
   padding: 5px 10px;
   background: var(--paper);
   border: 2px solid var(--slate);
   box-shadow: 2px 2px 0 var(--slate);
-  font-size: 0.9375rem;
+  color: inherit;
   text-decoration: none;
-  color: var(--ink);
+}
+
+.nav-btn:hover, .home-cta:hover, .reviews-link:hover {
+  background: var(--slate);
+}
+
+.nav-btn {
+  display: block;
   text-align: left;
   cursor: pointer;
   user-select: none;
   letter-spacing: 0.02em;
-}
-
-.nav-btn:hover {
-  background: var(--slate);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.nav-btn.active {
-  background: var(--ink);
-  color: var(--paper);
-  box-shadow: none;
 }
 
 /* Site Footer */
@@ -187,8 +179,6 @@ h1, h2, h3 {
 
 .services-footer-info {
   margin-top: 2.5rem;
-  font-size: 0.9375rem;
-  color: var(--ink);
   line-height: 1.6;
 }
 
@@ -196,29 +186,20 @@ h1, h2, h3 {
    MARQUEE
    ============================================================ */
 .marquee-slot {
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.marquee-wrapper {
   display: flex;
   align-items: center;
   min-height: 45px;
   padding-block: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .marquee-track {
-  display: flex;
+  width: max-content;
+  font-size: 1.125rem;
+  letter-spacing: 0.06em;
   white-space: nowrap;
   animation: marquee 300s linear infinite;
-}
-
-.marquee-item {
-  font-size: 1.125rem;
-  color: var(--ink);
-  display: flex;
-  align-items: center;
-  letter-spacing: 0.06em;
 }
 
 @keyframes marquee {
@@ -252,41 +233,18 @@ h1, h2, h3 {
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1;
-  color: var(--ink);
   padding-bottom: 1rem;
   white-space: nowrap;
 }
 
 .home-location {
-  font-size: 0.9375rem;
-  color: var(--ink);
   letter-spacing: 0.04em;
-}
-
-.home-tagline {
-  margin-top: 0.8rem;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  max-width: 460px;
-  color: var(--ink);
 }
 
 .home-cta {
   margin-top: 0.6rem;
   display: inline-block;
-  padding: 5px 10px;
-  background: var(--paper);
-  border: 2px solid var(--slate);
-  box-shadow: 2px 2px 0 var(--slate);
-  font-size: 0.9375rem;
-  text-decoration: none;
-  color: var(--ink);
   letter-spacing: 0.02em;
-}
-
-.home-cta:hover {
-  background: var(--slate);
-  color: var(--ink);
 }
 
 .home-hero-image {
@@ -296,18 +254,13 @@ h1, h2, h3 {
   image-rendering: pixelated;
 }
 
-/* --- Scroll Arrow CTA --- */
-.site-content-area {
-  position: relative;
-}
-
+/* Scroll arrow */
 .scroll-arrow {
   position: sticky;
   bottom: 12px;
   align-self: flex-end;
   margin-right: 14px;
   font-size: 1.2rem;
-  color: var(--ink);
   opacity: 1;
   animation: scrollBounce 1.8s ease-in-out infinite;
   transition: opacity 0.4s ease;
@@ -339,13 +292,11 @@ h1, h2, h3 {
 .reviews-heading {
   font-size: 2rem;
   letter-spacing: 0.08em;
-  color: var(--ink);
   font-weight: 500;
 }
 
 .reviews-list {
   display: flex;
-  flex-direction: row;
   gap: 0.8rem;
   width: 100%;
 }
@@ -362,38 +313,23 @@ h1, h2, h3 {
 }
 
 .review-stars {
-  color: var(--ink);
   font-size: 0.85rem;
   letter-spacing: 0.1em;
 }
 
 .review-text {
-  font-size: 0.9375rem;
-  color: var(--ink);
   line-height: 1.6;
 }
 
 .review-author {
   font-size: 0.85rem;
-  color: var(--ink);
   letter-spacing: 0.04em;
   opacity: 0.8;
 }
 
 .reviews-link {
   font-size: 0.85rem;
-  color: var(--ink);
-  text-decoration: none;
   letter-spacing: 0.04em;
-  padding: 5px 10px;
-  border: 2px solid var(--slate);
-  box-shadow: 2px 2px 0 var(--slate);
-  background: var(--paper);
-}
-
-.reviews-link:hover {
-  background: var(--slate);
-  color: var(--ink);
 }
 
 /* ============================================================
@@ -401,13 +337,11 @@ h1, h2, h3 {
    ============================================================ */
 .about-outer {
   display: flex;
-  justify-content: flex-start;
   padding: 2.5rem 2rem 3rem;
 }
 
 .about-main {
   display: flex;
-  flex-direction: row;
   align-items: flex-start;
   gap: 1.8rem;
   width: 100%;
@@ -429,7 +363,6 @@ h1, h2, h3 {
 .about-heading {
   font-size: 2.8rem;
   letter-spacing: 0.08em;
-  color: var(--ink);
   line-height: 1;
   font-weight: 500;
   padding-bottom: 2rem;
@@ -439,7 +372,6 @@ h1, h2, h3 {
 .services-heading {
   font-size: 1.6rem;
   letter-spacing: 0.08em;
-  color: var(--ink);
   line-height: 1;
   font-weight: 500;
   margin-bottom: 2.5rem;
@@ -448,8 +380,6 @@ h1, h2, h3 {
 .about-body {
   text-align: left;
   line-height: 1.85;
-  font-size: 0.9375rem;
-  color: var(--ink);
 }
 
 /* ============================================================
@@ -457,11 +387,6 @@ h1, h2, h3 {
    ============================================================ */
 .services-outer {
   padding: 3rem 2.5rem 4rem;
-}
-
-.services-main-content {
-  flex: 1;
-  min-width: 0;
 }
 
 .service-item {
@@ -480,13 +405,10 @@ h1, h2, h3 {
   font-size: 1rem;
   letter-spacing: 0.06em;
   font-weight: 500;
-  color: var(--ink);
   margin-bottom: 0.7rem;
 }
 
 .service-description {
-  font-size: 0.9375rem;
-  color: var(--ink);
   line-height: 1.8;
 }
 
@@ -501,8 +423,6 @@ h1, h2, h3 {
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
-  font-size: 0.9375rem;
-  color: var(--ink);
 }
 
 .price-duration {
