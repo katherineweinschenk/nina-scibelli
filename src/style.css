@@ -3,8 +3,8 @@
    ============================================================ */
 :root {
   --paper: #F0F4EF;
-  --slate: #344966;
-  --ink: #0D1821;
+  --slate: #aed5e6;
+  --ink: #2d4254;
 }
 
 /* ============================================================
@@ -22,7 +22,7 @@ body {
   font-family: "ff-nexus-typewriter", sans-serif;
   font-weight: 400;
   font-style: normal;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.7;
   height: 100vh;
   overflow: hidden;
@@ -58,17 +58,6 @@ h1, h2, h3 {
   100% { opacity: 0;   transform: translate(-50%, -50%) scale(0) rotate(360deg); }
 }
 
-.pixel-sprite--fountain {
-  position: fixed;
-  bottom: 7%;
-  left: 1%;
-  width: 250px;
-  height: auto;
-  z-index: 20;
-  pointer-events: none;
-  image-rendering: pixelated;
-}
-
 /* ============================================================
    WINDOWS 98-STYLE FRAMES
    ============================================================ */
@@ -85,7 +74,7 @@ h1, h2, h3 {
   border: 2px solid var(--paper);
   width: 16px;
   height: 14px;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   padding: 8px;
 }
 
@@ -106,12 +95,12 @@ h1, h2, h3 {
 
 .site-titlebar {
   background: var(--slate);
-  color: var(--paper);
+  color: var(--ink);
   padding: 4px 6px 4px 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   letter-spacing: 0.05em;
   user-select: none;
   flex-shrink: 0;
@@ -151,9 +140,9 @@ h1, h2, h3 {
   background: var(--paper);
   border: 2px solid var(--slate);
   box-shadow: 2px 2px 0 var(--slate);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   text-decoration: none;
-  color: var(--slate);
+  color: var(--ink);
   text-align: left;
   cursor: pointer;
   user-select: none;
@@ -162,7 +151,7 @@ h1, h2, h3 {
 
 .nav-btn:hover {
   background: var(--slate);
-  color: var(--paper);
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -182,7 +171,6 @@ h1, h2, h3 {
   gap: 8px;
   padding: 8px 16px;
   z-index: 1000;
-  background: var(--ink);
 }
 
 .site-footer-flag {
@@ -192,15 +180,16 @@ h1, h2, h3 {
 }
 
 .site-footer-copy {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--paper);
   letter-spacing: 0.04em;
+  text-shadow: 0 1px 3px var(--ink);
 }
 
 .services-footer-info {
   margin-top: 2.5rem;
-  font-size: 1rem;
-  color: var(--slate);
+  font-size: 0.9375rem;
+  color: var(--ink);
   line-height: 1.6;
 }
 
@@ -209,16 +198,14 @@ h1, h2, h3 {
    ============================================================ */
 .marquee-slot {
   overflow: hidden;
-  height: 45px;
   flex-shrink: 0;
 }
 
 .marquee-wrapper {
   display: flex;
   align-items: center;
-  height: 100%;
-  overflow: hidden;
-  padding-top: 30px;
+  min-height: 45px;
+  padding-block: 6px;
 }
 
 .marquee-track {
@@ -228,8 +215,8 @@ h1, h2, h3 {
 }
 
 .marquee-item {
-  font-size: 1.2rem;
-  color: var(--slate);
+  font-size: 1.125rem;
+  color: var(--ink);
   display: flex;
   align-items: center;
   letter-spacing: 0.06em;
@@ -272,17 +259,17 @@ h1, h2, h3 {
 }
 
 .home-location {
-  font-size: 1rem;
-  color: var(--paper);
+  font-size: 0.9375rem;
+  color: var(--ink);
   letter-spacing: 0.04em;
 }
 
 .home-tagline {
   margin-top: 0.8rem;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.7;
   max-width: 460px;
-  color: var(--slate);
+  color: var(--ink);
 }
 
 .home-cta {
@@ -292,23 +279,22 @@ h1, h2, h3 {
   background: var(--paper);
   border: 2px solid var(--slate);
   box-shadow: 2px 2px 0 var(--slate);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   text-decoration: none;
-  color: var(--slate);
+  color: var(--ink);
   letter-spacing: 0.02em;
 }
 
 .home-cta:hover {
   background: var(--slate);
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .home-hero-image {
-  width: 50%;
-  max-height: 500px;
-  object-fit: cover;
+  width: min(100%, 250px);
+  height: auto;
   display: block;
-  filter: saturate(0);
+  image-rendering: pixelated;
 }
 
 /* --- Scroll Arrow CTA --- */
@@ -322,7 +308,7 @@ h1, h2, h3 {
   align-self: flex-end;
   margin-right: 14px;
   font-size: 1.2rem;
-  color: var(--slate);
+  color: var(--ink);
   opacity: 1;
   animation: scrollBounce 1.8s ease-in-out infinite;
   transition: opacity 0.4s ease;
@@ -354,7 +340,7 @@ h1, h2, h3 {
 .reviews-heading {
   font-size: 2rem;
   letter-spacing: 0.08em;
-  color: var(--slate);
+  color: var(--ink);
   font-weight: 500;
 }
 
@@ -377,27 +363,27 @@ h1, h2, h3 {
 }
 
 .review-stars {
-  color: var(--slate);
+  color: var(--ink);
   font-size: 0.85rem;
   letter-spacing: 0.1em;
 }
 
 .review-text {
-  font-size: 1rem;
-  color: var(--slate);
+  font-size: 0.9375rem;
+  color: var(--ink);
   line-height: 1.6;
 }
 
 .review-author {
-  font-size: 0.9rem;
-  color: var(--paper);
+  font-size: 0.85rem;
+  color: var(--ink);
   letter-spacing: 0.04em;
   opacity: 0.8;
 }
 
 .reviews-link {
-  font-size: 0.9rem;
-  color: var(--slate);
+  font-size: 0.85rem;
+  color: var(--ink);
   text-decoration: none;
   letter-spacing: 0.04em;
   padding: 5px 10px;
@@ -408,7 +394,7 @@ h1, h2, h3 {
 
 .reviews-link:hover {
   background: var(--slate);
-  color: var(--paper);
+  color: var(--ink);
 }
 
 /* ============================================================
@@ -464,8 +450,8 @@ h1, h2, h3 {
 .about-body {
   text-align: left;
   line-height: 1.85;
-  font-size: 1rem;
-  color: var(--slate);
+  font-size: 0.9375rem;
+  color: var(--ink);
 }
 
 /* ============================================================
@@ -496,13 +482,13 @@ h1, h2, h3 {
   font-size: 1rem;
   letter-spacing: 0.06em;
   font-weight: 500;
-  color: var(--slate);
+  color: var(--ink);
   margin-bottom: 0.7rem;
 }
 
 .service-description {
-  font-size: 1rem;
-  color: var(--slate);
+  font-size: 0.9375rem;
+  color: var(--ink);
   line-height: 1.8;
 }
 
@@ -517,8 +503,8 @@ h1, h2, h3 {
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
-  font-size: 1rem;
-  color: var(--slate);
+  font-size: 0.9375rem;
+  color: var(--ink);
 }
 
 .price-duration {
@@ -541,10 +527,6 @@ h1, h2, h3 {
    RESPONSIVE
    ============================================================ */
 @media (max-width: 700px) {
-  .pixel-sprite--fountain {
-    display: none;
-  }
-
   .site-window {
     width: 90vw;
     height: calc(100vh - 80px);
@@ -553,12 +535,6 @@ h1, h2, h3 {
   .service-item {
     grid-template-columns: 1fr;
     gap: 0.8rem;
-  }
-
-  .home-hero-image {
-    width: 100%;
-    max-width: 376px;
-    height: 220px;
   }
 
   .about-main {
