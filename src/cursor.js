@@ -1,5 +1,4 @@
 const GLITTER_CHARS = ['·', '•', '✦', '✧', '*', '⁺'];
-const GLITTER_COLORS = ['#ffffff', '#fff', '#f0f0ff', '#e8e8ff', '#fafafa'];
 let lastSparkle = 0;
 
 document.addEventListener('mousemove', (e) => {
@@ -25,24 +24,9 @@ function spawnGlitter(x, y) {
 
   el.style.left = (x + offsetX) + 'px';
   el.style.top = (y + offsetY) + 'px';
-  el.style.color = GLITTER_COLORS[Math.floor(Math.random() * GLITTER_COLORS.length)];
   el.style.fontSize = size + 'px';
-  el.style.textShadow = '0 0 2px #fff, 0 0 5px rgba(255,255,255,0.8), 0 0 10px rgba(255,255,255,0.4)';
   el.style.animationDuration = duration + 'ms';
 
   document.body.appendChild(el);
   setTimeout(() => el.remove(), duration);
 }
-
-/* --- Ambient rock glitter --- */
-function spawnRockGlitter() {
-  const rock = document.querySelector('.pixel-sprite--rock');
-  if (!rock) return;
-
-  const rect = rock.getBoundingClientRect();
-  const x = rect.left + rect.width * (0.25 + Math.random() * 0.5);
-  const y = rect.top + rect.height * (0.15 + Math.random() * 0.4);
-  spawnGlitter(x, y);
-}
-
-setInterval(spawnRockGlitter, 80);
